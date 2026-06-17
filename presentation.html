@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lookset Lunchthon Presentation</title>
+    <link rel="stylesheet" href="./presentation.css" />
+  </head>
+  <body>
+    <main class="deck" aria-live="polite">
+      <section class="slide cover is-active" data-slide="0">
+        <div class="slide-copy">
+          <p class="kicker">Lookset</p>
+          <h1>아침에 아무것도 하지 않아도,<br />오늘 입을 옷이 도착합니다.</h1>
+          <p class="lead">반복되는 아침 결정을 대신 끝내는 AI Morning Decision OS</p>
+        </div>
+        <div class="phone-shot">
+          <div class="phone-top">07:10</div>
+          <div class="push-card">
+            <span>L</span>
+            <div>
+              <strong>Lookset</strong>
+              <p>서울 강남구 15도, 오전 미팅 기준으로 오늘 입을 룩을 세팅했어요.</p>
+            </div>
+          </div>
+          <img src="./assets/recommended-look.png" alt="Lookset 추천 코디" />
+        </div>
+      </section>
+
+      <section class="slide problem" data-slide="1">
+        <div class="slide-copy">
+          <p class="kicker">Problem</p>
+          <h2>옷 고르기는 작지만 매일 반복되는 의사결정입니다.</h2>
+          <p class="lead">매일 반복되지만 아무도 자동화하지 않았던, 출근 전 결정 피로입니다.</p>
+        </div>
+        <div class="factor-grid">
+          <article>날씨</article>
+          <article>일정</article>
+          <article>회사 복장 분위기</article>
+          <article>자주 입는 옷</article>
+          <article>비 오는 날 신발</article>
+          <article>최근 입은 조합</article>
+        </div>
+      </section>
+
+      <section class="slide solution" data-slide="2">
+        <div class="slide-copy">
+          <p class="kicker">Solution</p>
+          <h2>Lookset이 아침의 반복 결정을 먼저 끝냅니다.</h2>
+          <p class="lead">Your Look, Set, Go</p>
+        </div>
+        <div class="flow-row">
+          <article><span>01</span><strong>Scan</strong><p>옷장을 스캔합니다.</p></article>
+          <article><span>02</span><strong>Learn</strong><p>주력템을 학습합니다.</p></article>
+          <article><span>03</span><strong>Context</strong><p>날씨와 일정을 반영합니다.</p></article>
+          <article><span>04</span><strong>Ping</strong><p>아침에 룩을 보냅니다.</p></article>
+        </div>
+      </section>
+
+      <section class="slide demo" data-slide="3">
+        <div class="slide-copy">
+          <p class="kicker">Demo</p>
+          <h2>Scan → Memory → Constraint → Decision → Ping</h2>
+          <p class="lead">사용자가 코디를 찾는 게 아니라, 룩셋이 입지 말아야 할 선택지를 줄이고 최종 결정을 보냅니다.</p>
+        </div>
+        <div class="demo-grid">
+          <article>
+            <img src="./assets/wardrobe-scan.png" alt="옷장 스캔" />
+            <strong>AI 옷장 스캔</strong>
+            <p>옷 위치와 카테고리를 감지</p>
+          </article>
+          <article>
+            <div class="mini-card-list">
+              <span>네이비 셔츠 · 주력템</span>
+              <span>차콜 슬랙스 · 주력템</span>
+              <span>블랙 로퍼 · 주력템</span>
+            </div>
+            <strong>선호도 학습</strong>
+            <p>실제로 자주 입는 옷을 반영</p>
+          </article>
+          <article>
+            <div class="weather-card">서울 강남구<br /><b>15도 · 오후 비 70%</b></div>
+            <strong>상황 인식</strong>
+            <p>위치 날씨와 일정 반영</p>
+          </article>
+          <article>
+            <img src="./assets/recommended-look.png" alt="오늘의 룩" />
+            <strong>오늘의 룩</strong>
+            <p>푸시로 먼저 도착</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="slide ai" data-slide="4">
+        <div class="slide-copy">
+          <p class="kicker">AI</p>
+          <h2>AI가 본 것, 기억한 것, 제외한 것, 결정한 것.</h2>
+        </div>
+        <div class="ai-layout">
+          <div class="ai-list">
+            <article><strong>Vision AI</strong><p>옷장 이미지에서 아이템과 카테고리 감지</p></article>
+            <article><strong>Closet Memory</strong><p>주력템을 통해 자주 입는 옷을 기억</p></article>
+            <article><strong>Constraint AI</strong><p>날씨와 일정에 맞지 않는 선택지 제외</p></article>
+            <article><strong>Decision AI</strong><p>오늘 입을 조합을 하나로 결정</p></article>
+          </div>
+          <div class="decision-card">
+            <span>AI Decision Trace</span>
+            <p>본 것 → 옷장 속 네이비 셔츠, 슬랙스, 로퍼 감지</p>
+            <p>기억한 것 → 주력템으로 표시한 네이비 셔츠와 블랙 로퍼 반영</p>
+            <p>오후 비 예보 → 화이트 스니커즈 제외</p>
+            <p>오전 고객 미팅 → 캐주얼 조합 제외</p>
+            <p>결정한 것 → 단정한 비즈니스 캐주얼 출근룩</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide differentiation" data-slide="5">
+        <div class="slide-copy">
+          <p class="kicker">Differentiation</p>
+          <h2>또 하나의 패션 앱이 아니라,<br />아침 결정 자동화입니다.</h2>
+        </div>
+        <div class="compare-table">
+          <div class="compare-col muted">
+            <h3>기존 디지털 옷장 앱</h3>
+            <p>사용자가 앱을 열고 탐색</p>
+            <p>코디 저장/관리 중심</p>
+            <p>패션 관심층 중심</p>
+            <p>스타일 추천</p>
+          </div>
+          <div class="compare-col highlight">
+            <h3>Lookset</h3>
+            <p>아침에 먼저 푸시</p>
+            <p>출근 전 결정 제거</p>
+            <p>바쁜 직장인 중심</p>
+            <p>날씨/일정 기반 판단</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide closing" data-slide="6">
+        <div class="slide-copy">
+          <p class="kicker">Closing</p>
+          <h2>Your Look, Set, Go</h2>
+          <p class="lead">아침에 아무것도 하지 않아도,<br />오늘 입을 옷이 결정되어 도착합니다.</p>
+        </div>
+        <div class="closing-card">
+          <strong>Lookset</strong>
+          <span>출근 전 10분의 고민을 줄이는 AI 옷장 비서</span>
+        </div>
+      </section>
+    </main>
+
+    <nav class="deck-nav" aria-label="발표 슬라이드 이동">
+      <button type="button" id="prevSlide">이전</button>
+      <span id="slideCount">1 / 7</span>
+      <button type="button" id="nextSlide">다음</button>
+    </nav>
+
+    <script src="./presentation.js"></script>
+  </body>
+</html>

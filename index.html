@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lookset | Your Look. Set. Go.</title>
+    <meta
+      name="description"
+      content="Lookset은 내 옷장과 오늘의 날씨, 일정을 바탕으로 매일 아침 입을 옷을 정해주는 AI 옷장 비서입니다."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell mvp-shell" aria-live="polite">
+      <section class="brand-rail mvp-rail" aria-label="Lookset 서비스 소개">
+        <div>
+          <p class="eyebrow">Lunchthon Showcase</p>
+          <h1>Lookset</h1>
+          <p class="tagline">Your Look, Set, Go</p>
+          <p class="rail-copy">
+            아침마다 반복되는 옷 선택을 AI가 먼저 끝냅니다. 옷장을 스캔하고, 주력템을 고르면 내일 아침 받을 룩이 자동으로 세팅됩니다.
+          </p>
+        </div>
+        <div class="rail-showcase" aria-label="Lookset 핵심 가치">
+          <div class="rail-phone-card">
+            <span class="rail-card-label">07:10 자동 도착</span>
+            <strong>서울 강남구 15도, 오전 미팅 기준으로 오늘 입을 룩을 세팅했어요.</strong>
+            <em>사용자는 아침에 아무것도 입력하지 않습니다.</em>
+          </div>
+          <div class="rail-metrics">
+            <article>
+              <strong>30s</strong>
+              <span>옷장 스캔</span>
+            </article>
+            <article>
+              <strong>6</strong>
+              <span>아이템 감지</span>
+            </article>
+            <article>
+              <strong>10m</strong>
+              <span>아침 절약</span>
+            </article>
+          </div>
+        </div>
+        <div class="demo-map" aria-label="MVP 진행 단계">
+          <span class="map-chip active" data-map="0">Home</span>
+          <span class="map-chip" data-map="2">Scan</span>
+          <span class="map-chip" data-map="3">Wardrobe</span>
+          <span class="map-chip" data-map="4">Schedule</span>
+          <span class="map-chip" data-map="5">Ready</span>
+          <span class="map-chip" data-map="6">Look</span>
+        </div>
+        <a class="text-link" href="./demo.html">발표용 데모 보기</a>
+      </section>
+
+      <section class="phone-frame mvp-phone" aria-label="Lookset MVP 프로토타입">
+        <div class="status-bar">
+          <span>Lookset</span>
+          <span id="statusStep">Home</span>
+        </div>
+        <div class="phone-progress" aria-label="MVP 진행률">
+          <span class="progress-step active"></span>
+          <span class="progress-step"></span>
+          <span class="progress-step"></span>
+          <span class="progress-step"></span>
+          <span class="progress-step"></span>
+          <span class="progress-step"></span>
+        </div>
+
+        <div class="screen is-active" data-screen="0">
+          <div class="mvp-app-header">
+            <span class="brand-mark">L</span>
+            <span>Lookset</span>
+            <b>07:10</b>
+          </div>
+          <header class="hero-copy home-hero">
+            <p class="brand-message">Your Look, Set, Go</p>
+            <h2>내일 아침 룩이 이미 세팅되고 있어요</h2>
+            <p>
+              룩셋은 옷장, 날씨, 일정, 주력템을 함께 읽는 AI Morning Decision OS로 아침에 사용자가 해야 할 선택을 먼저 끝냅니다.
+            </p>
+          </header>
+          <div class="morning-os-card">
+            <div class="os-card-top">
+              <span>Tomorrow 07:10</span>
+              <strong>Ready in progress</strong>
+            </div>
+            <div class="os-orbit" aria-hidden="true">
+              <span>Wardrobe</span>
+              <span>Weather</span>
+              <span>Calendar</span>
+              <span>Preference</span>
+            </div>
+            <div class="os-decision">
+              <small>AI Decision</small>
+              <strong>오전 미팅과 오후 비 예보를 기준으로 출근룩을 좁히는 중</strong>
+              <em>사용자는 아침에 아무것도 입력하지 않습니다.</em>
+            </div>
+          </div>
+          <div class="time-save-strip">
+            <strong>출근 전 10분 절약</strong>
+            <span>옷장 앞 고민 대신, 푸시 한 번으로 오늘의 룩 확인</span>
+          </div>
+          <button class="primary-action home-start-action" type="button" data-goto="2">옷장 스캔 시작</button>
+          <div class="live-signal-panel" aria-label="Lookset AI 분석 상태">
+            <article>
+              <span></span>
+              <strong>Closet Memory</strong>
+              <em>6개 아이템 준비</em>
+            </article>
+            <article>
+              <span></span>
+              <strong>Context Sync</strong>
+              <em>강남구 날씨 확인</em>
+            </article>
+            <article>
+              <span></span>
+              <strong>Decision Queue</strong>
+              <em>07:10 발송 대기</em>
+            </article>
+          </div>
+        </div>
+
+        <div class="screen" data-screen="1">
+          <header class="screen-header">
+            <p class="eyebrow">Fallback Profile</p>
+            <h2>스캔은 나중에 하고 기본 스타일로 시작할게요</h2>
+            <p>옷장을 바로 스캔하기 어렵다면 평소 출근 스타일만 먼저 알려주세요. 룩셋이 기본 추천을 세팅해둘게요.</p>
+          </header>
+          <div class="choice-group" data-choice-group="dress">
+            <span class="choice-label">회사 복장 분위기</span>
+            <button class="choice-card selected" type="button">비즈니스 캐주얼</button>
+            <button class="choice-card" type="button">셔츠/슬랙스 중심</button>
+            <button class="choice-card" type="button">자유로운 캐주얼</button>
+          </div>
+          <div class="choice-group" data-choice-group="style">
+            <span class="choice-label">선호 스타일</span>
+            <button class="choice-card selected" type="button">깔끔한</button>
+            <button class="choice-card" type="button">미니멀한</button>
+            <button class="choice-card" type="button">편하지만 단정한</button>
+          </div>
+          <div class="mini-form">
+            <label>
+              추천 받을 시간
+              <input type="text" value="오전 7:10" aria-label="추천 받을 시간" />
+            </label>
+            <label>
+              기준 지역
+              <input type="text" value="서울 강남구" aria-label="기준 지역" />
+            </label>
+          </div>
+          <button class="primary-action" type="button" data-goto="4">기본 스타일로 계속하기</button>
+        </div>
+
+        <div class="screen" data-screen="2">
+          <header class="screen-header">
+            <p class="eyebrow">Scan</p>
+            <h2>옷장을 스캔해볼게요</h2>
+            <p>카메라로 옷장을 비추면 룩셋이 옷의 위치와 카테고리를 먼저 찾아냅니다.</p>
+          </header>
+          <div class="camera-scanner" id="cameraScanner">
+            <video id="cameraFeed" autoplay muted playsinline></video>
+            <img class="camera-fallback wardrobe-photo" src="./assets/wardrobe-scan.png" alt="네이비 셔츠, 차콜 슬랙스, 화이트 셔츠, 베이지 트렌치코트, 블랙 로퍼, 화이트 스니커즈가 정리된 옷장" />
+            <div class="scanner-grid" aria-hidden="true"></div>
+            <div class="scan-line"></div>
+            <div class="scan-intelligence" aria-hidden="true">
+              <span>Vision model active</span>
+              <strong>6 garments detected</strong>
+              <em>category · color · confidence · season</em>
+            </div>
+            <span class="detect-box detect-navy garment-shirt" data-type="TOP" data-label="네이비 셔츠" data-confidence="94%"></span>
+            <span class="detect-box detect-white garment-shirt" data-type="TOP" data-label="화이트 셔츠" data-confidence="91%"></span>
+            <span class="detect-box detect-outer garment-coat" data-type="OUTER" data-label="트렌치코트" data-confidence="89%"></span>
+            <span class="detect-box detect-bottom garment-pants" data-type="BOTTOM" data-label="차콜 슬랙스" data-confidence="92%"></span>
+            <span class="detect-box detect-loafers garment-shoes" data-type="SHOES" data-label="블랙 로퍼" data-confidence="96%"></span>
+            <span class="detect-box detect-sneakers garment-shoes" data-type="SHOES" data-label="화이트 스니커즈" data-confidence="93%"></span>
+            <div class="scan-status" id="scanStatus">
+              <strong>카메라 대기 중</strong>
+              <span>촬영을 시작하면 AI 분류 라벨이 표시됩니다.</span>
+            </div>
+          </div>
+          <div class="scan-actions">
+            <button class="scan-button" type="button" id="startCamera">카메라로 스캔</button>
+            <label class="scan-button secondary">
+              사진 업로드
+              <input id="wardrobeUpload" type="file" accept="image/*" />
+            </label>
+          </div>
+          <p class="scan-helper">스캔하지 않아도 기본 출근 스타일로 먼저 시작할 수 있어요.</p>
+          <button class="primary-action" type="button" data-next>분류된 옷장 확인하기</button>
+          <button class="text-action" type="button" data-goto="1">나중에 스캔할게요</button>
+        </div>
+
+        <div class="screen" data-screen="3">
+          <header class="screen-header">
+            <p class="eyebrow">Wardrobe</p>
+            <h2>AI Closet Memory가 생성됐어요</h2>
+            <p>룩셋은 옷을 저장하는 데서 끝나지 않고, 자주 입는 옷을 기억해 매일 아침 판단에 반영합니다.</p>
+          </header>
+          <div class="closet-memory-card">
+            <span>AI Memory Created</span>
+            <strong>상의 2 · 하의 1 · 아우터 1 · 신발 2</strong>
+            <em>주력템 3개가 내일 추천의 우선 후보로 올라갔습니다.</em>
+          </div>
+          <div class="wardrobe-grid">
+            <button class="item-card selected" type="button">
+              <span class="swatch navy"></span>
+              <strong>네이비 셔츠</strong>
+              <em>상의 · 비즈니스 캐주얼 · 봄가을</em>
+              <b>주력템</b>
+            </button>
+            <button class="item-card selected" type="button">
+              <span class="swatch charcoal"></span>
+              <strong>차콜 슬랙스</strong>
+              <em>하의 · 포멀 · 사계절</em>
+              <b>주력템</b>
+            </button>
+            <button class="item-card" type="button">
+              <span class="swatch white"></span>
+              <strong>화이트 옥스포드</strong>
+              <em>상의 · 미팅 · 사계절</em>
+              <b>표시</b>
+            </button>
+            <button class="item-card selected" type="button">
+              <span class="swatch black"></span>
+              <strong>블랙 로퍼</strong>
+              <em>신발 · 미팅 · 비 오는 날 가능</em>
+              <b>주력템</b>
+            </button>
+            <button class="item-card" type="button">
+              <span class="swatch beige"></span>
+              <strong>트렌치코트</strong>
+              <em>아우터 · 흐린 날 · 봄가을</em>
+              <b>표시</b>
+            </button>
+            <button class="item-card" type="button">
+              <span class="swatch sneaker"></span>
+              <strong>화이트 스니커즈</strong>
+              <em>신발 · 캐주얼 · 맑은 날</em>
+              <b>표시</b>
+            </button>
+          </div>
+          <button class="primary-action" type="button" data-next>일정과 날씨 설정</button>
+        </div>
+
+        <div class="screen" data-screen="4">
+          <header class="screen-header">
+            <p class="eyebrow">Context</p>
+            <h2>내일의 제약 조건을 정리했어요</h2>
+            <p>룩셋은 추천 후보를 늘리는 대신, 입지 말아야 할 선택지를 먼저 줄입니다.</p>
+          </header>
+          <div class="context-grid mvp-context">
+            <article class="context-item weather-context">
+              <div class="context-title-row">
+                <span>Weather</span>
+                <button class="icon-action" type="button" id="locationSettings" aria-label="위치 정보 수정">
+                  <span aria-hidden="true">⌖</span>
+                </button>
+              </div>
+              <strong>15도 · 오후 비 70%</strong>
+              <em class="context-note">위치 인식 완료 · 서울 강남구 기준</em>
+            </article>
+            <article class="context-item calendar-default">
+              <span>Calendar</span>
+              <strong>기본값 · 평일 출근일</strong>
+              <em class="context-note muted-note">캘린더를 연결하면 일정 유형에 맞춰 더 정확히 추천해요.</em>
+              <button class="inline-action" type="button" id="calendarSetup">맞춤 일정 설정하기</button>
+            </article>
+            <article class="context-item">
+              <span>After work</span>
+              <strong>기본값 · 약속 없음</strong>
+              <em class="context-note muted-note">퇴근 후 일정도 캘린더 연결 시 자동 반영됩니다.</em>
+            </article>
+          </div>
+          <div class="constraint-panel">
+            <article>
+              <span>Exclude</span>
+              <strong>화이트 스니커즈</strong>
+              <em>오후 비 예보와 밝은 소재 리스크</em>
+            </article>
+            <article>
+              <span>Prioritize</span>
+              <strong>네이비 셔츠 · 블랙 로퍼</strong>
+              <em>주력템 + 고객 미팅 적합도 높음</em>
+            </article>
+          </div>
+          <div class="permission-card">
+            <strong>Google Calendar 연결</strong>
+            <p>맞춤 일정 설정을 위해 오늘과 내일의 일정 제목, 시간, 장소만 참고해요. 상세 내용과 참석자는 사용하지 않습니다.</p>
+            <div class="calendar-actions">
+              <button type="button" id="connectCalendar">연결하기</button>
+              <button type="button">나중에</button>
+            </div>
+          </div>
+          <div class="connected-card" id="connectedCard">
+            <span>캘린더 연결 완료</span>
+            <strong>내일 아침 추천에 반영할게요</strong>
+          </div>
+          <button class="primary-action" type="button" data-next>내일 아침 룩 예약</button>
+        </div>
+
+        <div class="screen" data-screen="5">
+          <div class="ready-screen">
+            <span class="ready-mark">✓</span>
+            <p class="eyebrow">Ready</p>
+            <h2>내일 아침 7:10에 오늘의 룩을 보내드릴게요</h2>
+            <p>
+              옷장 스캔, 주력템, 날씨, 일정을 바탕으로 출근 전 바로 입을 수 있는 룩을 세팅합니다.
+            </p>
+            <div class="notification-card ready-notification">
+              <span class="app-dot">L</span>
+              <span>
+                <strong>Lookset</strong>
+                <em>서울 강남구 15도, 오전 미팅 기준으로 오늘 입을 룩을 세팅했어요.</em>
+              </span>
+            </div>
+            <div class="push-preview-meta">
+              <span>내일 07:10 발송 예정</span>
+              <strong>사용자는 아침에 아무것도 입력하지 않습니다.</strong>
+            </div>
+          </div>
+          <button class="primary-action" type="button" data-next>예시 추천 미리 보기</button>
+        </div>
+
+        <div class="screen" data-screen="6">
+          <header class="screen-header">
+            <p class="eyebrow">Preview</p>
+            <h2>AI가 오늘 입을 옷을 결정했어요</h2>
+          </header>
+          <div class="final-decision-banner">
+            <span>Final Look Decision</span>
+            <strong>네이비 셔츠 + 차콜 슬랙스 + 트렌치코트 + 블랙 로퍼</strong>
+            <em>미팅 적합도 94 · 비 예보 대응 91 · 주력템 반영 96</em>
+          </div>
+          <div class="decision-path" aria-label="AI 결정 경로">
+            <article><span>본 것</span><strong>옷장 6개</strong></article>
+            <article><span>기억한 것</span><strong>주력템 3개</strong></article>
+            <article><span>제외한 것</span><strong>스니커즈</strong></article>
+            <article><span>결정</span><strong>미팅룩</strong></article>
+          </div>
+          <div class="context-grid look-context-compact">
+            <article>
+              <span>Weather</span>
+              <strong>15도 · 오후 비 70%</strong>
+              <em class="context-note">위치 인식 완료 · 서울 강남구 기준</em>
+            </article>
+            <article>
+              <span>Schedule</span>
+              <strong>고객 미팅 + 저녁 약속</strong>
+            </article>
+          </div>
+          <div class="look-card">
+            <div class="look-visual photo-look">
+              <img src="./assets/recommended-look.png" alt="네이비 셔츠, 차콜 슬랙스, 베이지 트렌치코트, 블랙 로퍼, 우산으로 구성된 추천 코디" />
+            </div>
+            <ul class="look-list">
+              <li><span>상의</span><strong>네이비 셔츠</strong></li>
+              <li><span>하의</span><strong>차콜 슬랙스</strong></li>
+              <li><span>아우터</span><strong>베이지 트렌치코트</strong></li>
+              <li><span>신발</span><strong>블랙 로퍼</strong></li>
+              <li><span>소품</span><strong>우산</strong></li>
+            </ul>
+          </div>
+          <p class="reason">
+            오전 고객 미팅에는 단정한 인상이 필요하고, 오후 비 예보가 있어 밝은 스니커즈 대신
+            블랙 로퍼를 골랐어요. 저녁 약속까지 고려해 너무 딱딱하지 않은 비즈니스 캐주얼로 세팅했습니다.
+          </p>
+          <div class="decision-panel">
+            <article class="trace-card">
+              <span>AI Decision Trace</span>
+              <strong>본 것 → 배운 것 → 제외한 것 → 결정한 것</strong>
+              <ol>
+                <li>옷장에서 네이비 셔츠, 차콜 슬랙스, 트렌치코트, 로퍼를 감지</li>
+                <li>주력템으로 표시한 네이비 셔츠와 블랙 로퍼를 우선 반영</li>
+                <li>오후 비 예보 때문에 화이트 스니커즈 제외</li>
+                <li>고객 미팅에 맞춰 단정한 비즈니스 캐주얼로 최종 결정</li>
+              </ol>
+            </article>
+            <article>
+              <span>반영한 주력템</span>
+              <strong>네이비 셔츠 · 블랙 로퍼</strong>
+              <p>사용자가 자주 입는다고 표시한 아이템을 중심으로 안정적인 출근룩을 구성했어요.</p>
+            </article>
+            <article>
+              <span>제외한 아이템</span>
+              <strong>화이트 스니커즈 · 캐주얼 조합</strong>
+              <p>오후 비 예보와 고객 미팅을 고려해 밝은 스니커즈와 캐주얼한 조합은 제외했습니다.</p>
+            </article>
+          </div>
+          <div class="button-row">
+            <button type="button">입을게요</button>
+            <button type="button">다른 룩</button>
+            <button type="button">세탁중</button>
+          </div>
+          <button class="primary-action" type="button" data-reset>처음부터 다시 체험</button>
+        </div>
+      </section>
+    </main>
+    <div class="modal-backdrop" id="locationModal" aria-hidden="true">
+      <section class="permission-modal" role="dialog" aria-modal="true" aria-labelledby="locationModalTitle">
+        <span class="modal-kicker">Location Permission</span>
+        <h2 id="locationModalTitle">위치 정보를 다시 확인할게요</h2>
+        <p>현재 위치를 기준으로 아침 기온, 강수 확률, 체감 온도를 반영해 오늘 입을 옷을 좁힙니다.</p>
+        <div class="modal-info">
+          <span>현재 기준 지역</span>
+          <strong>서울 강남구</strong>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="confirmLocation">위치 정보 허용</button>
+          <button type="button" id="closeLocationModal">닫기</button>
+        </div>
+      </section>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>
